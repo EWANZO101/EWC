@@ -1,19 +1,131 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EWC Global IT - Enterprise IT Solutions</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.css" rel="stylesheet" />
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-fadeInUp { animation: fadeInUp 1s ease-out forwards; }
+        .animate-slideInLeft { animation: slideInLeft 1s ease-out forwards; }
+        .animate-slideInRight { animation: slideInRight 1s ease-out forwards; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .bg-gradient-animated {
+            background: linear-gradient(-45deg, #1e293b, #0f172a, #1e3a8a, #0f172a);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        .glass-effect {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Particle background */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(59, 130, 246, 0.5);
+            border-radius: 50%;
+            animation: rise 15s linear infinite;
+        }
+        @keyframes rise {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
-<body class="bg-gray-900 text-gray-100">
+<body class="bg-gray-900 text-gray-100 overflow-x-hidden">
     
     <!-- Navigation -->
-    <nav class="bg-gray-800 border-b border-gray-700 fixed w-full z-50">
+    <nav class="glass-effect border-b border-gray-700 fixed w-full z-50 transition-all duration-300">
         <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-            <a href="#" class="flex items-center space-x-3">
-                <span class="self-center text-2xl font-bold text-blue-500">EWC Global IT</span>
+            <a href="#" class="flex items-center space-x-3 animate-slideInLeft">
+                <span class="self-center text-2xl font-bold text-gradient">EWC Global IT</span>
             </a>
             <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-gray-400 rounded-lg md:hidden hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-600">
                 <span class="sr-only">Open main menu</span>
@@ -33,22 +145,39 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="pt-24 pb-16 px-4 bg-gradient-to-b from-gray-900 to-gray-800">
-        <div class="max-w-screen-xl mx-auto text-center">
-            <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl">
-                Your Trusted IT Backbone
-            </h1>
-            <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 lg:px-48">
-                Technology should empower businesses, not complicate them. We deliver reliable, secure, and efficient IT solutions.
-            </p>
-            <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4">
-                <a href="#services" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-800">
+    <section id="home" class="relative pt-24 pb-16 px-4 bg-gradient-animated overflow-hidden">
+        <!-- Animated particles -->
+        <div class="particles">
+            <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+            <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+            <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+            <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+            <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+            <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+            <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+            <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+        </div>
+        
+        <div class="max-w-screen-xl mx-auto text-center relative z-10">
+            <div class="animate-fadeInUp" style="animation-delay: 0.2s; opacity: 0;">
+                <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl">
+                    Your Trusted <span class="text-gradient">IT Backbone</span>
+                </h1>
+            </div>
+            <div class="animate-fadeInUp" style="animation-delay: 0.4s; opacity: 0;">
+                <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 lg:px-48">
+                    Technology should empower businesses, not complicate them. We deliver reliable, secure, and efficient IT solutions.
+                </p>
+            </div>
+            <div class="animate-fadeInUp flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4" style="animation-delay: 0.6s; opacity: 0;">
+                <a href="#services" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-800 transform hover:scale-105 transition-all duration-300 animate-pulse-glow">
                     Explore Services
-                    <svg class="w-3.5 h-3.5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                    <svg class="w-3.5 h-3.5 ms-2 animate-bounce" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
                     </svg>
                 </a>
-                <a href="#contact" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg border border-gray-600 hover:bg-gray-700 focus:ring-4 focus:ring-gray-700">
+                <a href="#contact" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg border border-gray-600 hover:bg-gray-700 focus:ring-4 focus:ring-gray-700 transform hover:scale-105 transition-all duration-300">
                     Get in Touch
                 </a>  
             </div>
@@ -56,19 +185,24 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-16 px-4 bg-gray-800">
-        <div class="max-w-screen-xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="mb-4 text-4xl font-extrabold text-white">About EWC Global IT</h2>
+    <section id="about" class="py-16 px-4 bg-gray-800 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-5">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-screen-xl mx-auto relative z-10">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">About <span class="text-gradient">EWC Global IT</span></h2>
                 <p class="text-gray-300 text-lg max-w-3xl mx-auto">
                     We are a next-generation IT solutions company specializing in Networking Infrastructure and IT Helpdesk Services.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8 items-center">
-                <div class="p-8 bg-gray-900 rounded-lg border border-gray-700">
+                <div class="p-8 glass-effect rounded-lg card-hover scroll-reveal">
                     <div class="flex items-center mb-4">
-                        <span class="text-3xl mr-3">👉</span>
+                        <span class="text-3xl mr-3 animate-float">👉</span>
                         <h3 class="text-2xl font-bold text-white">Our Mission</h3>
                     </div>
                     <p class="text-gray-300 text-lg leading-relaxed">
@@ -76,9 +210,9 @@
                     </p>
                 </div>
 
-                <div class="p-8 bg-gray-900 rounded-lg border border-gray-700">
+                <div class="p-8 glass-effect rounded-lg card-hover scroll-reveal">
                     <div class="flex items-center mb-4">
-                        <span class="text-3xl mr-3">🌐</span>
+                        <span class="text-3xl mr-3 animate-float" style="animation-delay: 1s;">🌐</span>
                         <h3 class="text-2xl font-bold text-white">Our Approach</h3>
                     </div>
                     <p class="text-gray-300 text-lg leading-relaxed">
@@ -92,31 +226,31 @@
     <!-- Services Section -->
     <section id="services" class="py-16 px-4 bg-gray-900">
         <div class="max-w-screen-xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="mb-4 text-4xl font-extrabold text-white">🔧 What We Do</h2>
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">🔧 What <span class="text-gradient">We Do</span></h2>
                 <p class="text-gray-300 text-lg">Comprehensive IT solutions tailored to your business needs</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8">
-                <div class="p-8 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition-colors">
-                    <div class="flex justify-center items-center mb-4 w-16 h-16 rounded-full bg-blue-900">
-                        <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <div class="p-8 glass-effect rounded-lg card-hover scroll-reveal group">
+                    <div class="flex justify-center items-center mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
                         </svg>
                     </div>
-                    <h3 class="mb-3 text-2xl font-bold text-white">Networking Infrastructure</h3>
+                    <h3 class="mb-3 text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">Networking Infrastructure</h3>
                     <p class="text-gray-300 leading-relaxed">
                         Designing, installing, and managing secure networks for offices, schools, retail, and enterprises. We build the foundation that keeps your business connected and secure.
                     </p>
                 </div>
 
-                <div class="p-8 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition-colors">
-                    <div class="flex justify-center items-center mb-4 w-16 h-16 rounded-full bg-blue-900">
-                        <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <div class="p-8 glass-effect rounded-lg card-hover scroll-reveal group">
+                    <div class="flex justify-center items-center mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 group-hover:scale-110 transition-transform duration-300">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 0c0 .993-.241 1.929-.668 2.754l-1.524-1.525a3.997 3.997 0 00.078-2.183l1.562-1.562C15.802 8.249 16 9.1 16 10zm-5.165 3.913l1.58 1.58A5.98 5.98 0 0110 16a5.976 5.976 0 01-2.516-.552l1.562-1.562a4.006 4.006 0 001.789.027zm-4.677-2.796a4.002 4.002 0 01-.041-2.08l-.08.08-1.53-1.533A5.98 5.98 0 004 10c0 .954.223 1.856.619 2.657l1.54-1.54zm1.088-6.45A5.974 5.974 0 0110 4c.954 0 1.856.223 2.657.619l-1.54 1.54a4.002 4.002 0 00-2.346.033L7.246 4.668zM12 10a2 2 0 11-4 0 2 2 0 014 0z" clip-rule="evenodd"></path>
                         </svg>
                     </div>
-                    <h3 class="mb-3 text-2xl font-bold text-white">IT Helpdesk & Managed Services</h3>
+                    <h3 class="mb-3 text-2xl font-bold text-white group-hover:text-purple-400 transition-colors">IT Helpdesk & Managed Services</h3>
                     <p class="text-gray-300 leading-relaxed">
                         24/7 support, device management, troubleshooting, and proactive system monitoring. Your IT team, always ready to help when you need it most.
                     </p>
@@ -128,50 +262,54 @@
     <!-- Who We Serve -->
     <section class="py-16 px-4 bg-gray-800">
         <div class="max-w-screen-xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="mb-4 text-4xl font-extrabold text-white">💼 Who We Serve</h2>
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">💼 Who <span class="text-gradient">We Serve</span></h2>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
-                    <div class="text-3xl mb-2">🏢</div>
+                <div class="p-6 glass-effect rounded-lg text-center card-hover scroll-reveal group">
+                    <div class="text-3xl mb-2 transform group-hover:scale-125 transition-transform duration-300">🏢</div>
                     <p class="text-white font-semibold">Small & Medium Businesses</p>
                 </div>
-                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
-                    <div class="text-3xl mb-2">🚀</div>
+                <div class="p-6 glass-effect rounded-lg text-center card-hover scroll-reveal group">
+                    <div class="text-3xl mb-2 transform group-hover:scale-125 transition-transform duration-300">🚀</div>
                     <p class="text-white font-semibold">Startups</p>
                 </div>
-                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
-                    <div class="text-3xl mb-2">🎓</div>
+                <div class="p-6 glass-effect rounded-lg text-center card-hover scroll-reveal group">
+                    <div class="text-3xl mb-2 transform group-hover:scale-125 transition-transform duration-300">🎓</div>
                     <p class="text-white font-semibold">Schools</p>
                 </div>
-                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
-                    <div class="text-3xl mb-2">🏥</div>
+                <div class="p-6 glass-effect rounded-lg text-center card-hover scroll-reveal group">
+                    <div class="text-3xl mb-2 transform group-hover:scale-125 transition-transform duration-300">🏥</div>
                     <p class="text-white font-semibold">Healthcare Providers</p>
                 </div>
-                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
-                    <div class="text-3xl mb-2">🌐</div>
+                <div class="p-6 glass-effect rounded-lg text-center card-hover scroll-reveal group">
+                    <div class="text-3xl mb-2 transform group-hover:scale-125 transition-transform duration-300">🌐</div>
                     <p class="text-white font-semibold">Enterprises</p>
                 </div>
             </div>
 
-            <p class="text-center text-gray-300 text-lg mt-8 max-w-3xl mx-auto">
+            <p class="text-center text-gray-300 text-lg mt-8 max-w-3xl mx-auto scroll-reveal">
                 We partner with organizations that need reliable IT without the cost of a large in-house team, delivering enterprise-level expertise at an accessible scale.
             </p>
         </div>
     </section>
 
     <!-- Why Choose Us -->
-    <section class="py-16 px-4 bg-gray-900">
-        <div class="max-w-screen-xl mx-auto">
-            <div class="text-center mb-12">
-                <h2 class="mb-4 text-4xl font-extrabold text-white">🌍 Why Choose Us</h2>
+    <section class="py-16 px-4 bg-gray-900 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-full h-full opacity-5">
+            <div class="absolute top-10 right-10 w-96 h-96 bg-blue-500 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div class="max-w-screen-xl mx-auto relative z-10">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">🌍 Why <span class="text-gradient">Choose Us</span></h2>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="p-8 bg-gray-800 rounded-lg border border-gray-700">
-                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-blue-900">
-                        <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <div class="p-8 glass-effect rounded-lg card-hover scroll-reveal group">
+                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 group-hover:rotate-12 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
                         </svg>
                     </div>
@@ -181,9 +319,9 @@
                     </p>
                 </div>
 
-                <div class="p-8 bg-gray-800 rounded-lg border border-gray-700">
-                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-blue-900">
-                        <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <div class="p-8 glass-effect rounded-lg card-hover scroll-reveal group">
+                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 group-hover:rotate-12 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                         </svg>
                     </div>
@@ -193,9 +331,9 @@
                     </p>
                 </div>
 
-                <div class="p-8 bg-gray-800 rounded-lg border border-gray-700">
-                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-blue-900">
-                        <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <div class="p-8 glass-effect rounded-lg card-hover scroll-reveal group">
+                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-gradient-to-br from-pink-500 to-pink-700 group-hover:rotate-12 transition-transform duration-300">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
                         </svg>
                     </div>
@@ -209,13 +347,18 @@
     </section>
 
     <!-- Call to Action -->
-    <section id="contact" class="py-16 px-4 bg-gray-800">
-        <div class="max-w-screen-xl mx-auto text-center">
-            <h2 class="mb-4 text-4xl font-extrabold text-white">Ready to Transform Your IT Infrastructure?</h2>
+    <section id="contact" class="py-16 px-4 bg-gradient-to-br from-blue-900 via-gray-900 to-purple-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+        </div>
+        
+        <div class="max-w-screen-xl mx-auto text-center relative z-10 scroll-reveal">
+            <h2 class="mb-4 text-4xl font-extrabold text-white">Ready to Transform Your <span class="text-gradient">IT Infrastructure?</span></h2>
             <p class="mb-8 text-lg text-gray-300 max-w-2xl mx-auto">
                 Let's discuss how EWC Global IT can become your trusted technology partner and drive your business forward.
             </p>
-            <button type="button" class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-800 font-medium rounded-lg text-lg px-8 py-3">
+            <button type="button" class="text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:ring-4 focus:ring-blue-800 font-medium rounded-lg text-lg px-8 py-3 transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-2xl">
                 Schedule a Consultation
             </button>
         </div>
@@ -256,5 +399,50 @@
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.js"></script>
+    
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with scroll-reveal class
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(17, 24, 39, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(17, 24, 39, 0.7)';
+            }
+        });
+    </script>
 </body>
 </html>
