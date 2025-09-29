@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EWC Global IT - Enterprise IT Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-900 text-gray-100">
+    
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700 fixed w-full z-50">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-3">
+                <span class="self-center text-2xl font-bold text-blue-500">EWC Global IT</span>
+            </a>
+            <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-gray-400 rounded-lg md:hidden hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-600">
+                <span class="sr-only">Open main menu</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                </svg>
+            </button>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-700 rounded-lg bg-gray-800 md:flex-row md:space-x-8 md:mt-0 md:border-0">
+                    <li><a href="#home" class="block py-2 px-3 text-blue-500 rounded md:bg-transparent md:p-0">Home</a></li>
+                    <li><a href="#services" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-blue-500 md:p-0">Services</a></li>
+                    <li><a href="#about" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-blue-500 md:p-0">About</a></li>
+                    <li><a href="#contact" class="block py-2 px-3 text-gray-300 rounded hover:bg-gray-700 md:hover:bg-transparent md:hover:text-blue-500 md:p-0">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 pb-16 px-4 bg-gradient-to-b from-gray-900 to-gray-800">
+        <div class="max-w-screen-xl mx-auto text-center">
+            <h1 class="mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl">
+                Your Trusted IT Backbone
+            </h1>
+            <p class="mb-8 text-lg font-normal text-gray-300 lg:text-xl sm:px-16 lg:px-48">
+                Technology should empower businesses, not complicate them. We deliver reliable, secure, and efficient IT solutions.
+            </p>
+            <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4">
+                <a href="#services" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-800">
+                    Explore Services
+                    <svg class="w-3.5 h-3.5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+                    </svg>
+                </a>
+                <a href="#contact" class="inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg border border-gray-600 hover:bg-gray-700 focus:ring-4 focus:ring-gray-700">
+                    Get in Touch
+                </a>  
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 bg-gray-800">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">About EWC Global IT</h2>
+                <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+                    We are a next-generation IT solutions company specializing in Networking Infrastructure and IT Helpdesk Services.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="p-8 bg-gray-900 rounded-lg border border-gray-700">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">👉</span>
+                        <h3 class="text-2xl font-bold text-white">Our Mission</h3>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        To be the trusted IT backbone for organizations of all sizes, providing world-class support and infrastructure that drives growth and productivity.
+                    </p>
+                </div>
+
+                <div class="p-8 bg-gray-900 rounded-lg border border-gray-700">
+                    <div class="flex items-center mb-4">
+                        <span class="text-3xl mr-3">🌐</span>
+                        <h3 class="text-2xl font-bold text-white">Our Approach</h3>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        We don't just fix problems — we prevent them, optimize systems, and empower people through technology that makes a real difference.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 px-4 bg-gray-900">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">🔧 What We Do</h2>
+                <p class="text-gray-300 text-lg">Comprehensive IT solutions tailored to your business needs</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="p-8 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition-colors">
+                    <div class="flex justify-center items-center mb-4 w-16 h-16 rounded-full bg-blue-900">
+                        <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-2xl font-bold text-white">Networking Infrastructure</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        Designing, installing, and managing secure networks for offices, schools, retail, and enterprises. We build the foundation that keeps your business connected and secure.
+                    </p>
+                </div>
+
+                <div class="p-8 bg-gray-800 border border-gray-700 rounded-lg hover:border-blue-500 transition-colors">
+                    <div class="flex justify-center items-center mb-4 w-16 h-16 rounded-full bg-blue-900">
+                        <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 0c0 .993-.241 1.929-.668 2.754l-1.524-1.525a3.997 3.997 0 00.078-2.183l1.562-1.562C15.802 8.249 16 9.1 16 10zm-5.165 3.913l1.58 1.58A5.98 5.98 0 0110 16a5.976 5.976 0 01-2.516-.552l1.562-1.562a4.006 4.006 0 001.789.027zm-4.677-2.796a4.002 4.002 0 01-.041-2.08l-.08.08-1.53-1.533A5.98 5.98 0 004 10c0 .954.223 1.856.619 2.657l1.54-1.54zm1.088-6.45A5.974 5.974 0 0110 4c.954 0 1.856.223 2.657.619l-1.54 1.54a4.002 4.002 0 00-2.346.033L7.246 4.668zM12 10a2 2 0 11-4 0 2 2 0 014 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-2xl font-bold text-white">IT Helpdesk & Managed Services</h3>
+                    <p class="text-gray-300 leading-relaxed">
+                        24/7 support, device management, troubleshooting, and proactive system monitoring. Your IT team, always ready to help when you need it most.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Serve -->
+    <section class="py-16 px-4 bg-gray-800">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">💼 Who We Serve</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
+                    <div class="text-3xl mb-2">🏢</div>
+                    <p class="text-white font-semibold">Small & Medium Businesses</p>
+                </div>
+                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
+                    <div class="text-3xl mb-2">🚀</div>
+                    <p class="text-white font-semibold">Startups</p>
+                </div>
+                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
+                    <div class="text-3xl mb-2">🎓</div>
+                    <p class="text-white font-semibold">Schools</p>
+                </div>
+                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
+                    <div class="text-3xl mb-2">🏥</div>
+                    <p class="text-white font-semibold">Healthcare Providers</p>
+                </div>
+                <div class="p-6 bg-gray-900 rounded-lg border border-gray-700 text-center hover:border-blue-500 transition-colors">
+                    <div class="text-3xl mb-2">🌐</div>
+                    <p class="text-white font-semibold">Enterprises</p>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-300 text-lg mt-8 max-w-3xl mx-auto">
+                We partner with organizations that need reliable IT without the cost of a large in-house team, delivering enterprise-level expertise at an accessible scale.
+            </p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 px-4 bg-gray-900">
+        <div class="max-w-screen-xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="mb-4 text-4xl font-extrabold text-white">🌍 Why Choose Us</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-gray-800 rounded-lg border border-gray-700">
+                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-blue-900">
+                        <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-white">Global Standards, Local Support</h3>
+                    <p class="text-gray-300">
+                        We bring enterprise-level IT expertise tailored to your business needs, combining international best practices with personalized local service.
+                    </p>
+                </div>
+
+                <div class="p-8 bg-gray-800 rounded-lg border border-gray-700">
+                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-blue-900">
+                        <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-white">End-to-End Reliability</h3>
+                    <p class="text-gray-300">
+                        From network design to everyday IT support, we ensure seamless connectivity and performance across your entire technology ecosystem.
+                    </p>
+                </div>
+
+                <div class="p-8 bg-gray-800 rounded-lg border border-gray-700">
+                    <div class="flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-blue-900">
+                        <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="mb-3 text-xl font-bold text-white">Future-Ready Solutions</h3>
+                    <p class="text-gray-300">
+                        Scalable IT services that grow with your business, ensuring you're always equipped with technology that adapts to tomorrow's challenges.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="contact" class="py-16 px-4 bg-gray-800">
+        <div class="max-w-screen-xl mx-auto text-center">
+            <h2 class="mb-4 text-4xl font-extrabold text-white">Ready to Transform Your IT Infrastructure?</h2>
+            <p class="mb-8 text-lg text-gray-300 max-w-2xl mx-auto">
+                Let's discuss how EWC Global IT can become your trusted technology partner and drive your business forward.
+            </p>
+            <button type="button" class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:ring-blue-800 font-medium rounded-lg text-lg px-8 py-3">
+                Schedule a Consultation
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="max-w-screen-xl mx-auto p-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="mb-4 text-xl font-bold text-white">EWC Global IT</h3>
+                    <p class="text-gray-400">
+                        Empowering businesses through reliable, secure, and efficient IT solutions.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="mb-4 text-xl font-bold text-white">Quick Links</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#services" class="hover:text-blue-500">Services</a></li>
+                        <li><a href="#about" class="hover:text-blue-500">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-blue-500">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="mb-4 text-xl font-bold text-white">Contact Info</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li>📧 info@ewcglobal.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>🌐 www.ewcglobal.com</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-6 border-gray-700">
+            <div class="text-center text-gray-400">
+                <span>© 2025 EWC Global IT. All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.js"></script>
+</body>
+</html>
